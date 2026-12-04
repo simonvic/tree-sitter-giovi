@@ -25,22 +25,22 @@
 (escape_sequence) @string.escape
 
 (literal_text
-  "\"" @string.special)
+  "\"" @string.special.symbol)
 
 (literal_text_block
   [
     "\"{"
     "}\""
-  ] @string.special)
+  ] @string.special.symbol)
 
 (literal_exact_text
-  "'" @string.special)
+  "'" @string.special.symbol)
 
 (literal_exact_text_block
   [
     "'{"
     "}'"
-  ] @string.special)
+  ] @string.special.symbol)
 
 (text_interpolation
   [
