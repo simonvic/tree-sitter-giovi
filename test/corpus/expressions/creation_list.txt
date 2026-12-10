@@ -16,16 +16,6 @@ list creation with one value
 ================================================================================
 list creation with multiple values
 ================================================================================
-=> [a b c]
---------------------------------------------------------------------------------
-(program (statement_return (list
-	(list_entry (identifier))
-	(list_entry (identifier))
-	(list_entry (identifier)))))
-
-================================================================================
-list creation with multiple comma separated values
-================================================================================
 => [a, b, c]
 --------------------------------------------------------------------------------
 (program (statement_return (list
@@ -67,8 +57,8 @@ nested multiple list creation
 list of two tuples
 ================================================================================
 => [
-	<foo bar baz>
-	<foo bar baz>
+	<foo, bar, baz>,
+	<foo, bar, baz>,
 ]
 --------------------------------------------------------------------------------
 (program (statement_return (list
@@ -87,9 +77,9 @@ list of two tuples
 list of three tuples
 ================================================================================
 => [
-	<foo bar baz>
-	<foo bar baz>
-	<foo bar baz>
+	<foo, bar, baz>,
+	<foo, bar, baz>,
+	<foo, bar, baz>,
 ]
 --------------------------------------------------------------------------------
 (program (statement_return (list

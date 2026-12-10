@@ -33,19 +33,6 @@ foo tuple <Int,Int,Int,>
 			(type_qualified (identifier)))))
 
 ================================================================================
-tuple type with multiple space separated fields
-================================================================================
-foo tuple <Int Int Int>
---------------------------------------------------------------------------------
-(program
-	(declaration_variable
-		(identifier)
-		(type_tuple
-			(type_qualified (identifier))
-			(type_qualified (identifier))
-			(type_qualified (identifier)))))
-
-================================================================================
 tuple type no keyword with one field
 :skip
 ================================================================================

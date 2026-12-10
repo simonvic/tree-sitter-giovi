@@ -55,7 +55,6 @@ const PREC = {
 
   CREATION_LIST: 9,
   CREATION_MAP: 8,
-  CREATION_TUPLE: 8,
   // CREATION_TYPE: 8,
 
   REF: 7,
@@ -462,7 +461,7 @@ export default grammar({
       $.pattern_primary,
     ),
 
-    pattern_product: $ => prec.dynamic(PREC.CREATION_TUPLE, seq(
+    pattern_product: $ => seq(
       optional(field("whole", $.pattern_unary)),
       '<',
       choice(
@@ -470,7 +469,7 @@ export default grammar({
         $._pattern_product_named,
       ),
       '>'
-    )),
+    ),
 
     pattern_field: $ => choice(
       $.pattern_product,
@@ -602,7 +601,7 @@ export default grammar({
     )),
 
     expression_creation_list: $ => prec(PREC.CREATION_LIST, seq(
-      '[', repeat(seq($.list_entry, optional(','))), ']'
+      '[', optional(csv($.list_entry)), ']'
     )),
 
     list_entry: $ => prec(99, choice($.expression, $.range)),
@@ -654,11 +653,11 @@ export default grammar({
       $._expression_creation_tuple,
     ),
 
-    _expression_creation_tuple: $ => prec.dynamic(PREC.CREATION_TUPLE, seq(
+    _expression_creation_tuple: $ => seq(
       '<',
-      optional(ocsv($.expression)),
+      optional(csv($.expression)),
       '>',
-    )),
+    ),
 
     expression_type: $ => seq('type', '.', $.type),
 
@@ -774,7 +773,7 @@ export default grammar({
     type_tuple: $ => seq(
       'tuple',
       '<',
-      optional(ocsv($._type_tuple_entry)),
+      optional(csv($._type_tuple_entry)),
       '>',
     ),
 
@@ -783,7 +782,7 @@ export default grammar({
     type_record: $ => seq(
       'record',
       '<',
-      optional(ocsv($.declaration_field)),
+      optional(csv($.declaration_field)),
       '>',
     ),
 
