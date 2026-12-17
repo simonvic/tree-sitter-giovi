@@ -841,7 +841,7 @@ export default grammar({
 
     escape_sequence: _ => token.immediate(choice(
       seq('\\', /[btnfrs"'\\${}]/),
-      seq('\\u', DIGIT_HEX, DIGIT_HEX, DIGIT_HEX, DIGIT_HEX),
+      seq('\\u{', repeat1(DIGIT_HEX), '}')
     )),
 
     text_interpolation: $ => choice(

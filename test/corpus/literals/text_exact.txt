@@ -24,7 +24,7 @@ exact text with escape sequence
 => 'hello \f world'
 => 'hello \r world'
 => 'hello \s world'
-=> '\uf6f6'
+=> '\u{f6f6}'
 --------------------------------------------------------------------------------
 (program
 	(statement_return (literal_exact_text (escape_sequence)))

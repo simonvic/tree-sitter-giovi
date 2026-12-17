@@ -5377,23 +5377,18 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "\\u"
+                "value": "\\u{"
               },
               {
-                "type": "PATTERN",
-                "value": "[0-9a-fA-F]"
+                "type": "REPEAT1",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[0-9a-fA-F]"
+                }
               },
               {
-                "type": "PATTERN",
-                "value": "[0-9a-fA-F]"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[0-9a-fA-F]"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[0-9a-fA-F]"
+                "type": "STRING",
+                "value": "}"
               }
             ]
           }
