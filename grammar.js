@@ -305,6 +305,7 @@ export default grammar({
 
     declaration_function: $ => seq(
       optional($.literal_self),
+      optional('function'),
       field("name", $.identifier), // TODO: the identifier should be part of the signature
       field("signature", $.function_signature),
       field("body", $.block)

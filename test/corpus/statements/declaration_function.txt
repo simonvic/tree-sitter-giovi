@@ -2,12 +2,17 @@
 simple function declaration
 ================================================================================
 fun() {}
+function fun() {}
 --------------------------------------------------------------------------------
-(program (declaration_function
-	name: (identifier)
-	signature: (function_signature
-		(formal_parameters))
-	body: (block)))
+(program
+	(declaration_function
+		name: (identifier)
+		signature: (function_signature (formal_parameters))
+		body: (block))
+	(declaration_function
+		name: (identifier)
+		signature: (function_signature (formal_parameters))
+		body: (block)))
 
 ================================================================================
 function declaration with return
